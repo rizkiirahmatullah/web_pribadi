@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Digital | Rifa</title>
+    
+    <!-- Integrasi Tailwind CSS untuk arsitektur layout modern & responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Integrasi Google Fonts: Inter, untuk tipografi yang bersih dan futuristik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Impor Three.js untuk elemen 3D interaktif -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <style>
+        /* Menggunakan font Inter sebagai dasar */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #010411;
+            color: #E2E8F0; /* slate-200 */
+        }
+
+        /* Efek Glassmorphism: Latar belakang semi-transparan dengan blur */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4); /* slate-900 with alpha */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem; /* rounded-xl */
+        }
+
+        /* Animasi latar belakang Aurora yang bergerak halus */
+        .aurora-bg {
+            animation: aurora 20s ease-in-out infinite alternate;
+            background-image: radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                              radial-gradient(ellipse at 80% 30%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+                              radial-gradient(ellipse at 50% 80%, rgba(234, 179, 8, 0.2) 0%, transparent 50%);
+            background-size: 200% 200%;
+        }
+
+        @keyframes aurora {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        /* Animasi untuk elemen yang muncul saat di-scroll */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Latar Belakang Aurora yang Animatid -->
+    <div class="aurora-bg fixed inset-0 -z-10"></div>
+
+    <!-- Header / Navigasi Mengambang -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-4 transition-all duration-300">
+        <nav class="glass-card max-w-4xl mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    <!-- GANTI INI: Inisial atau Logo Anda -->
+                    Rifa
+                </a>
+                <div class="hidden md:flex space-x-8 items-center text-slate-300">
+                    <a href="#tentang" class="hover:text-white transition-colors duration-300">Tentang</a>
+                    <a href="#teknologi" class="hover:text-white transition-colors duration-300">Album</a>
+                    <a href="#proyek" class="hover:text-white transition-colors duration-300">Poto</a>
+                    <a href="#kontak" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition-colors duration-300 text-white">Kontak</a>
+                </div>
+                <div class="md:hidden">
+                    <!-- Mobile menu button can be added here -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="hero" class="h-screen flex items-center justify-center text-center relative overflow-hidden">
+            <!-- Kontainer untuk Kanvas 3D -->
+            <div id="canvas-container" class="absolute inset-0 z-0"></div>
+            
+            <div class="relative z-10 p-4">
+                <h1 class="text-5xl md:text-8xl font-black uppercase tracking-wider mb-4">
+                    <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-amber-300 bg-clip-text text-transparent">
+                        <!-- GANTI INI: Nama Lengkap Anda -->
+                        Rifa salsabela
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto">
+                    <!-- GANTI INI: Jabatan atau Deskripsi Singkat Anda -->
+                    Saya adalah siswa SMA, Ini adalah web pribadi saya
+                </p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <a href="#proyek" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg shadow-blue-600/30">
+                        Lihat Album saya !
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Saya -->
+        <section id="tentang" class="py-20 md:py-32 px-4 scroll-reveal">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 md:gap-12 items-center">
+                <div class="md:col-span-1">
+                    <img src="p.png" alt="Foto Profil Anda" class="rounded-full w-48 h-48 md:w-full md:h-auto mx-auto border-4 border-slate-700 shadow-2xl">
+                </div>
+                <div class="md:col-span-2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Aloo</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        <!-- GANTI INI: Paragraf tentang diri Anda -->
+                        Saya Rifa adalah siswi, sma, yang ceria, asal desa merpang                 </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================= -->
+<!-- ========== MULAI KODE PENGGANTI - SALIN DARI SINI ========== -->
+<!-- ======================================================================= -->
+<section id="proyek" class="py-20 md:py-32 px-4 scroll-reveal">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Poto</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- FOTO 1: KELUARGA -->
+            <div class="glass-card overflow-hidden group">
+                <!-- Gambar dibuat seragam -->
+                <img src="ppp.png" alt="Foto Keluarga" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                <!-- Konten teks diberi padding -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Poto Keluarga</h3>
+                    <p class="text-slate-400 mb-4">Poto keluarga saya !</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-3 py-1 rounded-full">Keluarga</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-3 py-1 rounded-full">Bahagia</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOTO 2: KUCING -->
+            <div class="glass-card overflow-hidden group">
+                <!-- Gambar dibuat seragam -->
+                <img src="kucing.jpg" alt="Kucing Cahaya" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                <!-- Konten teks diberi padding -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Kucing Kesayangan</h3>
+                    <p class="text-slate-400 mb-4">Ini adalah kucing tersayang aku, namanya Cahaya.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-3 py-1 rounded-full">Cahaya</span>
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-3 py-1 rounded-full">Peliharaan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOTO 3: KAKE (Contoh Tambahan) -->
+            <div class="glass-card overflow-hidden group">
+                 <!-- Gambar dibuat seragam -->
+                <img src="ak.jpg" alt="Kake" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                 <!-- Konten teks diberi padding -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Kake</h3>
+                    <p class="text-slate-400 mb-4">Kenangan bersama keluarga.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-3 py-1 rounded-full">Keluarga</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card overflow-hidden group">
+                 <!-- Gambar dibuat seragam -->
+                <img src="poto keluarga.jpg" alt="Kake" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                 <!-- Konten teks diberi padding -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Kake</h3>
+                    <p class="text-slate-400 mb-4">Kenangan bersama keluarga.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-700 text-slate-300 text-sm font-medium px-3 py-1 rounded-full">Keluarga</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOTO 4: BISA DITAMBAHKAN DI SINI -->
+            <!--
+            <div class="glass-card overflow-hidden group">
+                <img src="NAMA_FILE_FOTO_BARU.jpg" alt="Deskripsi Foto" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Judul Foto Baru</h3>
+                    <p class="text-slate-400 mb-4">Deskripsi singkat foto baru.</p>
+                </div>
+            </div>
+            -->
+
+        </div>
+    </div>
+</section>
+<!-- ===================================================================== -->
+<!-- ========== AKHIR KODE PENGGANTI - SALIN SAMPAI SINI ========== -->
+<!-- ===================================================================== -->
+
+        
+
+        
+        
+        <!-- Kontak -->
+        <section id="kontak" class="py-20 md:py-32 px-4 text-center scroll-reveal">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Mari Berkolaborasi</h2>
+                <p class="text-slate-300 mb-8">
+                    Saya selalu terbuka untuk diskusi, teman, atau sekadar bertukar pikiran. Hubungi saya melalui salah satu platform di bawah ini.
+                </p>
+                <a href="https://wa.me/6285609444251" target="_blank" class="...">
+                         +62 856-0944-4251
+    Hubungi via WhatsApp
+</a>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center text-slate-400">
+            <p>&copy; 2025 Rifa Dibuat dengan visi.</p>
+            <div class="flex space-x-4">
+                 
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        // --- SKRIP UNTUK OBJEK 3D INTERAKTIF ---
+        let scene, camera, renderer, shape;
+
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+
+            // Scene
+            scene = new THREE.Scene();
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Objek 3D
+            const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 200, 20);
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x9333ea, // purple-600
+                metalness: 0.8,
+                roughness: 0.4,
+            });
+            shape = new THREE.Mesh(geometry, material);
+            scene.add(shape);
+
+            // Pencahayaan
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0x3b82f6, 1.5, 100); // blue-500
+            pointLight.position.set(5, 5, 5);
+            scene.add(pointLight);
+            
+            const pointLight2 = new THREE.PointLight(0xeab308, 1, 100); // amber-500
+            pointLight2.position.set(-5, -5, 2);
+            scene.add(pointLight2);
+
+            // Event Listeners
+            window.addEventListener('resize', onWindowResize, false);
+            document.addEventListener('mousemove', onMouseMove, false);
+
+            animate();
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+        
+        let mouseX = 0, mouseY = 0;
+        function onMouseMove(event) {
+            mouseX = (event.clientX - window.innerWidth / 2) / 100;
+            mouseY = (event.clientY - window.innerHeight / 2) / 100;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Animasi rotasi halus
+            shape.rotation.x += 0.001;
+            shape.rotation.y += 0.002;
+            
+            // Animasi interaksi mouse
+            camera.position.x += (mouseX - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+
+            renderer.render(scene, camera);
+        }
+        
+        // --- SKRIP UNTUK ANIMASI SCROLL ---
+        function initScrollReveal() {
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+
+            const elementObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            scrollElements.forEach(el => {
+                elementObserver.observe(el);
+            });
+        }
+        
+        // Inisialisasi semua skrip saat dokumen siap
+        document.addEventListener('DOMContentLoaded', () => {
+            init3D();
+            initScrollReveal();
+        });
+
+    </script>
+</body>
+</html>
